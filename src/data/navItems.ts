@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  DatabaseIcon,
-  FileTextIcon,
   LayoutGridIcon,
   UserIcon,
+  CalendarDays,
+  BadgeDollarSign,
 } from "lucide-react";
 
 export type NavItemsType = {
@@ -14,11 +14,9 @@ export type NavItemsType = {
 
 export const navItems = (role: string): NavItemsType[] => [
   { name: "Dashboard", href: "/dashboard", icon: LayoutGridIcon },
+  { name: "Sessions", href: "/sessions", icon: CalendarDays },
+  { name: "Pricing", href: "/pricing", icon: BadgeDollarSign },
   ...(role === "admin"
-    ? [{ name: "User & Department", href: "/employees", icon: UserIcon }]
-    : []),
-  { name: "Data", href: "/datas", icon: FileTextIcon },
-  ...(role === "admin"
-    ? [{ name: "Database", href: "/db", icon: DatabaseIcon }]
+    ? [{ name: "User", href: "/employees", icon: UserIcon }]
     : []),
 ];

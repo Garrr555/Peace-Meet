@@ -41,9 +41,9 @@ export interface BookingType {
 export interface UserType {
   ID: number;
   id: number;
-  CreatedAt: string;
-  UpdatedAt: string;
-  DeletedAt: null | string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null | string;
   name: string;
   lastName: string;
   email: string;

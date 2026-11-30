@@ -14,6 +14,8 @@ function App() {
   return (
     <>
       <Routes>
+        <Route path="/" element={<Dashboard />} />
+
         {/* Public */}
         <Route element={<PublicRoute />}>
           <Route path="/portal" element={<LoginLanding />} />
