@@ -1,10 +1,14 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import PublicRoute from "./guard/PublicRoute";
 import ProtectedRoute from "./guard/ProtectedRoute";
 import LoginLanding from "./pages/auth/LoginLanding";
 import LoginForm from "./components/auth/LoginForm";
-import Layout from "./pages/Layout";
 import RegisterForm from "./components/auth/RegisterForm";
+import Dashboard from "./pages/Dashboard";
+import Sessions from "./pages/Sessions";
+import Pricing from "./pages/Pricing";
+import MeetingRoom from "./pages/MeetingRoom";
+import ProtectedLayout from "./pages/ProtectedLayout";
 
 function App() {
   return (
@@ -13,7 +17,6 @@ function App() {
         {/* Public */}
         <Route element={<PublicRoute />}>
           <Route path="/portal" element={<LoginLanding />} />
-
           <Route
             path="/login"
             element={
@@ -24,7 +27,6 @@ function App() {
               />
             }
           />
-
           <Route
             path="/register"
             element={
@@ -39,10 +41,16 @@ function App() {
 
         {/* Protected */}
         <Route element={<ProtectedRoute />}>
-          <Route element={<Layout />}>
-            <Route path="/dashboard" element={<LoginForm />} />
+          <Route element={<ProtectedLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/sessions" element={<Sessions />} />
+            <Route path="/pricing" element={<Pricing />} />
           </Route>
+          <Route path="/meeting/:meetingId" element={<MeetingRoom />} />
         </Route>
+
+        {/* Other Routes */}
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </>
   );
