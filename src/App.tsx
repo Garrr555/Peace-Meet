@@ -9,12 +9,13 @@ import Sessions from "./pages/Sessions";
 import Pricing from "./pages/Pricing";
 import MeetingRoom from "./pages/MeetingRoom";
 import ProtectedLayout from "./pages/ProtectedLayout";
+import LandingPage from "./pages/LandingPage";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<LandingPage />} />
 
         {/* Public */}
         <Route element={<PublicRoute />}>

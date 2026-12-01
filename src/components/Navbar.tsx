@@ -11,7 +11,6 @@ import ProfileModal from "./ProfileModal";
 const Navbar = () => {
   const { pathname } = useLocation();
   const { user } = useAuthStore();
-  console.log(user);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
@@ -37,27 +36,31 @@ const Navbar = () => {
       )}
 
       {/* Navbar */}
-      <nav className="w-full bg-linear-to-r from-blue-950 via-slate-900 to-blue-950 text-white border-b border-blue-500/10 shrink-0">
+      <nav className="w-full shrink-0 border-b border-blue-100 bg-white text-slate-900">
         <div className="max-w-full px-4 lg:px-6">
-          <div className="flex items-center justify-between h-16 gap-4">
+          <div className="flex h-16 items-center justify-between gap-4">
             {/* Brand */}
-            <div className="flex items-center gap-3 shrink-0">
-              <Link to={"/"}>
-                <img src="logo.png" className="text-blue-400 size-6 shrink-0" />
+            <div className="flex shrink-0 items-center gap-3">
+              <Link to="/">
+                <img
+                  src="logo.png"
+                  className="size-7 shrink-0"
+                  alt="Peace Meet Logo"
+                />
               </Link>
 
               <div>
-                <p className="font-semibold text-[13px] tracking-wide">
-                  Peace Meet
+                <p className="text-[13px] font-bold tracking-wide text-slate-900">
+                  Peace <span className="text-blue-600">Meet</span>
                 </p>
-                <p className="text-[10px] text-blue-300/50 font-medium">
+                <p className="text-[10px] font-medium text-slate-400">
                   Meeting Platform
                 </p>
               </div>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1 flex-1 justify-center">
+            <div className="hidden flex-1 items-center justify-center gap-1 lg:flex">
               {items.map((item, i) => {
                 const active = isActive(item.href);
 
@@ -65,22 +68,22 @@ const Navbar = () => {
                   <Link
                     key={i}
                     to={item.href}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-md text-[13px] font-medium transition-all duration-150 relative ${
+                    className={`relative flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ${
                       active
-                        ? "bg-blue-500/15 text-blue-300"
-                        : "text-slate-300 hover:text-white hover:bg-blue-500/5"
+                        ? "bg-blue-50 text-blue-600"
+                        : "text-slate-500 hover:bg-slate-50 hover:text-blue-600"
                     }`}
                   >
                     <item.icon
-                      className={`w-[17px] h-[17px] shrink-0 ${
-                        active ? "text-blue-300" : "text-slate-400"
+                      className={`h-[17px] w-[17px] shrink-0 ${
+                        active ? "text-blue-600" : "text-slate-400"
                       }`}
                     />
 
                     <span>{item.name}</span>
 
                     {active && (
-                      <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-blue-500" />
+                      <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-blue-600" />
                     )}
                   </Link>
                 );
@@ -88,23 +91,23 @@ const Navbar = () => {
             </div>
 
             {/* User Profile - Desktop */}
-            <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div className="hidden shrink-0 items-center gap-3 lg:flex">
               {user?.name && (
                 <button
                   onClick={() => setProfileOpen(true)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 hover:border-blue-400/20 transition-all text-left"
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition-all hover:border-blue-200 hover:bg-blue-50/50"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-950 flex items-center justify-center ring-1 ring-blue-400/10 shrink-0">
-                    <span className="text-blue-300 text-xs font-semibold">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100">
+                    <span className="text-xs font-semibold text-blue-600">
                       {user.name.charAt(0).toUpperCase()}
                     </span>
                   </div>
 
                   <div className="max-w-32">
-                    <p className="text-[12px] font-medium text-slate-200 truncate">
+                    <p className="truncate text-[12px] font-semibold text-slate-800">
                       {user.name}
                     </p>
-                    <p className="text-[10px] text-blue-300/50">
+                    <p className="text-[10px] font-medium text-blue-600">
                       {user.role === "admin" ? "Admin" : "Member"}
                     </p>
                   </div>
@@ -115,16 +118,17 @@ const Navbar = () => {
               <button
                 onClick={() => setLogoutOpen(true)}
                 title="Log Out"
-                className="flex items-center gap-2 p-2.5 rounded-md text-slate-400 hover:text-rose-400 hover:bg-rose-500/8 transition-all duration-150"
+                className="flex items-center gap-2 rounded-xl p-2.5 text-slate-400 transition-all duration-200 hover:bg-red-50 hover:text-red-500"
               >
-                <LogOutIcon className="w-[17px] h-[17px]" />
+                <LogOutIcon className="h-[17px] w-[17px]" />
               </button>
             </div>
 
             {/* Mobile Toggle */}
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg text-blue-300 hover:text-white hover:bg-blue-500/10 transition-colors"
+              className="rounded-xl p-2 text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-600 lg:hidden"
+              aria-label="Toggle navigation"
             >
               {mobileOpen ? <XIcon size={22} /> : <MenuIcon size={22} />}
             </button>
@@ -133,8 +137,8 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-blue-500/10 bg-blue-950">
-            <div className="p-3 space-y-1">
+          <div className="border-t border-blue-100 bg-white lg:hidden">
+            <div className="space-y-1 p-3">
               {items.map((item, i) => {
                 const active = isActive(item.href);
 
@@ -142,15 +146,15 @@ const Navbar = () => {
                   <Link
                     key={i}
                     to={item.href}
-                    className={`flex items-center gap-3 p-3 rounded-md text-[13px] font-medium transition-all duration-150 ${
+                    className={`flex items-center gap-3 rounded-xl p-3 text-[13px] font-medium transition-all duration-200 ${
                       active
-                        ? "bg-blue-500/15 text-blue-300"
-                        : "text-slate-300 hover:text-white hover:bg-blue-500/5"
+                        ? "bg-blue-50 text-blue-600"
+                        : "text-slate-500 hover:bg-slate-50 hover:text-blue-600"
                     }`}
                   >
                     <item.icon
-                      className={`w-[17px] h-[17px] shrink-0 ${
-                        active ? "text-blue-300" : "text-slate-400"
+                      className={`h-[17px] w-[17px] shrink-0 ${
+                        active ? "text-blue-600" : "text-slate-400"
                       }`}
                     />
 
@@ -162,19 +166,19 @@ const Navbar = () => {
 
             {/* Mobile User Profile */}
             {user?.name && (
-              <div className="mx-3 mb-3 p-3 rounded-lg bg-blue-500/5 border border-blue-500/10">
+              <div className="mx-3 mb-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-blue-950 flex items-center justify-center ring-1 ring-blue-400/10 shrink-0">
-                    <span className="text-blue-300 text-xs font-semibold">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100">
+                    <span className="text-xs font-semibold text-blue-600">
                       {user.name.charAt(0).toUpperCase()}
                     </span>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[13px] font-medium text-slate-200 truncate">
+                    <p className="truncate text-[13px] font-semibold text-slate-800">
                       {user.name}
                     </p>
-                    <p className="text-[11px] text-blue-300/50">
+                    <p className="text-[11px] font-medium text-blue-600">
                       {user.role === "admin" ? "Admin" : "Member"}
                     </p>
                   </div>
@@ -183,15 +187,15 @@ const Navbar = () => {
             )}
 
             {/* Mobile Logout */}
-            <div className="p-3 border-t border-blue-500/10">
+            <div className="border-t border-blue-100 p-3">
               <button
                 onClick={() => {
                   setMobileOpen(false);
                   setLogoutOpen(true);
                 }}
-                className="w-full flex items-center gap-3 p-3 rounded-md text-[13px] font-medium text-slate-400 hover:text-rose-400 hover:bg-rose-500/8 transition-all duration-150"
+                className="flex w-full items-center gap-3 rounded-xl p-3 text-[13px] font-medium text-slate-500 transition-all duration-200 hover:bg-red-50 hover:text-red-500"
               >
-                <LogOutIcon className="w-[17px] h-[17px]" />
+                <LogOutIcon className="h-[17px] w-[17px]" />
                 <span>Log Out</span>
               </button>
             </div>
