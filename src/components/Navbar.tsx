@@ -95,7 +95,7 @@ const Navbar = () => {
               {user?.name && (
                 <button
                   onClick={() => setProfileOpen(true)}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition-all hover:border-blue-200 hover:bg-blue-50/50"
+                  className="cursor-pointer flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition-all hover:border-blue-200 hover:bg-blue-50/50"
                 >
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100">
                     <span className="text-xs font-semibold text-blue-600">
@@ -166,7 +166,10 @@ const Navbar = () => {
 
             {/* Mobile User Profile */}
             {user?.name && (
-              <div className="mx-3 mb-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
+              <button
+                onClick={() => setProfileOpen(true)}
+                className="mx-3 mb-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3 flex w-full"
+              >
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100">
                     <span className="text-xs font-semibold text-blue-600">
@@ -183,7 +186,7 @@ const Navbar = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+              </button>
             )}
 
             {/* Mobile Logout */}
