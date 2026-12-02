@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
 
 import { navItems } from "../data/navItems";
-import LogoutModal from "./LogoutModal";
+
 import ProfileModal from "./ProfileModal";
+import LogoutModal from "./auth/LogoutModal";
 
 const Navbar = () => {
   const { pathname } = useLocation();

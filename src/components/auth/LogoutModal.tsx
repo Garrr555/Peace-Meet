@@ -1,7 +1,8 @@
 import { LogOutIcon } from "lucide-react";
 import { useNavigate } from "react-router";
-import { useAuthStore } from "../store/auth.store";
+
 import { toast } from "react-toastify";
+import { useAuthStore } from "../../store/auth.store";
 
 type LogoutModalProps = {
   setLogoutOpen: React.Dispatch<React.SetStateAction<boolean>>;
