@@ -50,7 +50,7 @@ export interface UserType {
   password: string;
   phone: string;
   role: string;
-  Events: EventType;
+  Events: EventType[];
   image: string;
   platform: string;
   salary: number;

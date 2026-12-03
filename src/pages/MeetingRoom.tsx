@@ -9,6 +9,7 @@ import ChatPanel from "../components/meeting/ChatPanel";
 import { useChat } from "../hooks/useChat";
 import ParticipantList from "../components/meeting/ParticipantList";
 import ControlBar from "../components/meeting/ControlBar";
+import { toast } from "react-toastify";
 
 const MeetingRoom = () => {
   const { meetingId } = useParams();
@@ -32,6 +33,7 @@ const MeetingRoom = () => {
     videoEnabled,
     toogleAudio,
     toogleVideo,
+    endMeeting,
   } = useWebRTC({
     _roomId: meetingId ?? "",
     user: userData,
@@ -46,9 +48,16 @@ const MeetingRoom = () => {
 
   const isHost = true;
 
-  const handleLeave = () => {};
+  const handleLeave = () => {
+    toast("You left the meeting");
+    navigate("/dashboard");
+  };
 
-  const handleEndMeeting = () => {};
+  const handleEndMeeting = () => {
+    endMeeting();
+    toast("Meeting ended for all participants");
+    navigate("/dashboard");
+  };
 
   return (
     <div className="h-screen w-screen bg-slate-100 text-slate-900 flex flex-col overflow-hidden relative font-sans">

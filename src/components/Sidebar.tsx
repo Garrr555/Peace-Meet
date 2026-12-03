@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { navItems } from "../data/navItems";
-import LogoutModal from "./LogoutModal";
+import LogoutModal from "./auth/LogoutModal";
 
 const Sidebar = () => {
   const { pathname } = useLocation();
