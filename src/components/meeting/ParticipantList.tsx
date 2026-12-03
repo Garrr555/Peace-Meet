@@ -36,7 +36,7 @@ const ParticipantList = ({
     console.log(allParticipants)
     console.log(meetingHostId)
   return (
-    <aside className="w-full sm:w-80 h-full bg-white border border-slate-200 flex flex-col z-30 shadow-2xl animate-in slide-in-right duration-200">
+    <aside className="absolute inset-y-0 right-0 w-full sm:w-80 bg-white border border-slate-200 flex flex-col z-50 shadow-2xl animate-in slide-in-right duration-200">
       {/* Header */}
       <div className="p-4 border-b border-slate-200 flex items-center justify-between">
         <h3 className="font-medium text-slate-900 text-base flex items-center gap-2">

@@ -60,11 +60,11 @@ const MeetingRoom = () => {
   };
 
   return (
-    <div className="h-screen w-screen bg-slate-100 text-slate-900 flex flex-col overflow-hidden relative font-sans">
+    <div className="h-screen w-screen bg-primary text-slate-900 flex flex-col overflow-hidden relative font-sans">
       {/* \Top Bar */}
-      <header className="w-full bg-white/90 backdrop-blur-md px-6 py-3 border-b border-slate-200 flex items-center justify-between z-30 shadow-xs">
+      <header className="w-full bg-primary-hover backdrop-blur-md px-6 py-3 flex items-center justify-between z-30 shadow-xs">
         <div className="flex items-center gap-3">
-          <h2 className="text-base font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-primary-light font-semibold text-base tracking-tight">
             {dummyMeetingDetails.title} (
             {meetingId || dummyMeetingDetails.meetingId})
           </h2>
@@ -83,26 +83,27 @@ const MeetingRoom = () => {
           videoEnabled={videoEnabled}
         />
 
-        {/* In-Meeting Chat Drawer */}
-        <ChatPanel
-          currentUser={userData}
-          isOpen={isChatOpen}
-          messages={messages}
-          onClose={toggleChat}
-          onSendMessage={sendMessage}
-        />
-
-        {/* Participants Drawer */}
-        <ParticipantList
-          isOpen={isParticipantsOpen}
-          onClose={() => setIsParticipantsOpen(false)}
-          localUser={userData}
-          localAudio={audioEnabled}
-          localVideo={videoEnabled}
-          remoteUsers={remoteUsers}
-          meetingHostId={userId}
-        />
       </div>
+
+      {/* Drawers are viewport-height and overlay the header/control bar. */}
+      <ChatPanel
+        currentUser={userData}
+        isOpen={isChatOpen}
+        messages={messages}
+        onClose={toggleChat}
+        onSendMessage={sendMessage}
+      />
+
+      <ParticipantList
+        isOpen={isParticipantsOpen}
+        onClose={() => setIsParticipantsOpen(false)}
+        localUser={userData}
+        localAudio={audioEnabled}
+        localVideo={videoEnabled}
+        remoteUsers={remoteUsers}
+        meetingHostId={userId}
+      />
+
       {/* Bottom Floating Control Bar */}
       <ControlBar
         audioEnabled={audioEnabled}

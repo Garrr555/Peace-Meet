@@ -184,6 +184,140 @@ export const dummySessions: DummySession[] = [
       },
     ],
   },
+  {
+    id: 4,
+    meetingId: "jkl-mno-pqr",
+    title: "Marketing Campaign Sync",
+    status: "ended",
+    createdAt: "2026-08-12T13:00:00.000Z",
+    endedAt: "2026-08-12T14:10:00.000Z",
+    host: {
+      id: "user_mock_003",
+      name: "Marcus Vance",
+      email: "marcus.vance@example.com",
+    },
+    participants: [
+      {
+        user: { id: "user_mock_003", email: "marcus.vance@example.com" },
+        name: "Marcus Vance",
+        joinedAt: "2026-08-12T13:00:00.000Z",
+        leftAt: "2026-08-12T14:10:00.000Z",
+      },
+      {
+        user: { id: "user_mock_006", email: "nina.patel@example.com" },
+        name: "Nina Patel",
+        joinedAt: "2026-08-12T13:02:00.000Z",
+        leftAt: "2026-08-12T14:09:00.000Z",
+      },
+    ],
+    messages: [],
+  },
+  {
+    id: 5,
+    meetingId: "stu-vwx-yza",
+    title: "Client Onboarding Call",
+    status: "ended",
+    createdAt: "2026-08-11T08:30:00.000Z",
+    endedAt: "2026-08-11T09:25:00.000Z",
+    host: {
+      id: "user_mock_004",
+      name: "Elena Rostova",
+      email: "elena.rostova@example.com",
+    },
+    participants: [
+      {
+        user: { id: "user_mock_004", email: "elena.rostova@example.com" },
+        name: "Elena Rostova",
+        joinedAt: "2026-08-11T08:30:00.000Z",
+        leftAt: "2026-08-11T09:25:00.000Z",
+      },
+      {
+        user: { id: "user_mock_007", email: "oliver.bennett@example.com" },
+        name: "Oliver Bennett",
+        joinedAt: "2026-08-11T08:32:00.000Z",
+        leftAt: "2026-08-11T09:24:00.000Z",
+      },
+    ],
+    messages: [],
+  },
+  {
+    id: 6,
+    meetingId: "bcd-efg-hij",
+    title: "Q3 Budget Discussion",
+    status: "active",
+    createdAt: "2026-08-10T15:00:00.000Z",
+    endedAt: null,
+    host: {
+      id: "user_mock_001",
+      name: "Alex Rivera",
+      email: "alex.rivera@example.com",
+    },
+    participants: [
+      {
+        user: { id: "user_mock_001", email: "alex.rivera@example.com" },
+        name: "Alex Rivera",
+        joinedAt: "2026-08-10T15:00:00.000Z",
+        leftAt: null,
+      },
+    ],
+    messages: [],
+  },
+  {
+    id: 7,
+    meetingId: "klm-nop-qrs",
+    title: "Design System Workshop",
+    status: "ended",
+    createdAt: "2026-08-09T11:00:00.000Z",
+    endedAt: "2026-08-09T12:35:00.000Z",
+    host: {
+      id: "user_mock_002",
+      name: "Sarah Chen",
+      email: "sarah.chen@example.com",
+    },
+    participants: [
+      {
+        user: { id: "user_mock_002", email: "sarah.chen@example.com" },
+        name: "Sarah Chen",
+        joinedAt: "2026-08-09T11:00:00.000Z",
+        leftAt: "2026-08-09T12:35:00.000Z",
+      },
+      {
+        user: { id: "user_mock_005", email: "david.kim@example.com" },
+        name: "David Kim",
+        joinedAt: "2026-08-09T11:05:00.000Z",
+        leftAt: "2026-08-09T12:30:00.000Z",
+      },
+    ],
+    messages: [],
+  },
+  {
+    id: 8,
+    meetingId: "tuv-wxy-zab",
+    title: "Team Retrospective",
+    status: "ended",
+    createdAt: "2026-08-08T16:00:00.000Z",
+    endedAt: "2026-08-08T17:00:00.000Z",
+    host: {
+      id: "user_mock_006",
+      name: "Nina Patel",
+      email: "nina.patel@example.com",
+    },
+    participants: [
+      {
+        user: { id: "user_mock_006", email: "nina.patel@example.com" },
+        name: "Nina Patel",
+        joinedAt: "2026-08-08T16:00:00.000Z",
+        leftAt: "2026-08-08T17:00:00.000Z",
+      },
+      {
+        user: { id: "user_mock_007", email: "oliver.bennett@example.com" },
+        name: "Oliver Bennett",
+        joinedAt: "2026-08-08T16:03:00.000Z",
+        leftAt: "2026-08-08T16:58:00.000Z",
+      },
+    ],
+    messages: [],
+  },
 ];
 
 export const dummyMeetingDetails: DummyMeetingDetails = {

@@ -55,15 +55,15 @@ const ControlBar = ({
   };
 
   return (
-    <footer className="w-full bg-white/90 backdrop-blur-md border-t border-slate-200/80 px-6 py-4 flex items-center justify-between z-40 shadow-lg shadow-slate-200/50">
+    <footer className="w-full bg-primary-hover backdrop-blur-md px-6 py-4 flex items-center justify-between z-40 shadow-lg shadow-slate-200/50">
       {/* Left Info / Copy Link */}
       <div className="hidden sm:flex items-center gap-3">
-        <span className="text-xs font-medium text-slate-600 font-mono tracking-wider">
+        <span className="text-xs font-medium text-primary-light font-mono tracking-wider">
           Id: {roomId}
         </span>
         <button
           onClick={copyMeetingId}
-          className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-all"
+          className="p-2 rounded-xl bg-primary-light hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-all"
         >
           {copied ? (
             <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -82,7 +82,7 @@ const ControlBar = ({
           className={`p-3.5 rounded-2xl transition-all cursor-pointer border 
                 ${
                   audioEnabled
-                    ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
+                    ? "bg-primary-light hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
                     : "bg-rose-50 hover:bg-rose-100 text-rose-600 border-rose-200 shadow-xs"
                 }`}
           title={audioEnabled ? "Mute Microphone" : "Unmute Microphone"}
@@ -100,7 +100,7 @@ const ControlBar = ({
           className={`p-3.5 rounded-2xl transition-all cursor-pointer border 
                 ${
                   videoEnabled
-                    ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
+                    ? "bg-primary-light hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
                     : "bg-rose-50 hover:bg-rose-100 text-rose-600 border-rose-200 shadow-xs"
                 }`}
           title={videoEnabled ? "Turn Off Camera" : "Trn On Camera"}
@@ -119,7 +119,7 @@ const ControlBar = ({
                 ${
                   isChatOpen
                     ? "bg-primary hover:bg-primary-hover text-primary-light border-primary-border shadow-xs"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
+                    : "bg-primary-light hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
                 }`}
           title={"Toggle In-Meeting Chat"}
         >
@@ -138,7 +138,7 @@ const ControlBar = ({
                 ${
                   isParticipantsOpen
                     ? "bg-primary hover:bg-primary-hover text-primary-light border-primary-border shadow-xs"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
+                    : "bg-primary-light hover:bg-slate-200 text-slate-800 border-slate-300 shadow-xs"
                 }`}
           title={"Toggle Participants List"}
         >

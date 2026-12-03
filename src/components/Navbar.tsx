@@ -37,28 +37,25 @@ const Navbar = () => {
       )}
 
       {/* Navbar */}
-      <nav className="w-full shrink-0 border-b border-blue-100 bg-white text-slate-900">
+      <nav className="sticky top-0 z-50 w-full shrink-0 border-b border-blue-100 bg-white/95 text-slate-900 shadow-sm backdrop-blur-md">
         <div className="max-w-full px-4 lg:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
             {/* Brand */}
-            <div className="flex shrink-0 items-center gap-3">
-              <Link to="/">
+            <Link to="/">
+              <div className="flex shrink-0 items-center gap-3">
                 <img
                   src="logo.png"
                   className="size-7 shrink-0"
                   alt="Peace Meet Logo"
                 />
-              </Link>
 
-              <div>
-                <p className="text-[13px] font-bold tracking-wide text-slate-900">
-                  Peace <span className="text-blue-600">Meet</span>
-                </p>
-                <p className="text-[10px] font-medium text-slate-400">
-                  Meeting Platform
-                </p>
+                <div>
+                  <p className="text-xl font-bold tracking-wide text-slate-900">
+                    Peace <span className="text-blue-600">Meet</span>
+                  </p>
+                </div>
               </div>
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden flex-1 items-center justify-center gap-1 lg:flex">
