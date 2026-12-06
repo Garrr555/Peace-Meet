@@ -18,6 +18,8 @@ const VideoGrid = ({
 }: IVideoGrid) => {
   const totalParticipants = remoteUsers.length + 1;
 
+  console.log(remoteUsers)
+
   // Determine grid columns dynamically
   const getGridClass = () => {
     if (totalParticipants === 1) return "grid-cols-1 max-w-4xl";

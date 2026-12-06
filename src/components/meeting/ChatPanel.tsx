@@ -62,7 +62,7 @@ const ChatPanel = ({
           </div>
         ) : (
           messages.map((msg, i) => {
-            const isMe = msg.senderId === String(currentUser?.ID);
+            const isMe = msg.senderId === String(currentUser?.id ?? currentUser?.ID);
             return (
               <div
                 key={msg.id || i}

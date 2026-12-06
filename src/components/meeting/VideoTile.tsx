@@ -18,9 +18,10 @@ const VideoTile = ({
 }: IVideoTile) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
-    if (videoRef.current && stream) {
-      videoRef.current.srcObject = stream;
-    }
+    const video = videoRef.current;
+    if (!video || !stream) return;
+    video.srcObject = stream;
+    void video.play().catch(() => undefined);
   }, [stream]);
 
   return (

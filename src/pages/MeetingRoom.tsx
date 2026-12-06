@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router";
-import { dummyMeetingDetails } from "../assets/asset";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import CustomFetch from "../config/db";
 import VideoGrid from "../components/meeting/VideoGrid";
 import { useAuthStore } from "../store/auth.store";
 import type { UserType } from "../types/type";
@@ -20,6 +20,20 @@ const MeetingRoom = () => {
   const userId = Number(user?.id);
 
   const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
+  const [meetingTitle, setMeetingTitle] = useState("Instant Meeting");
+
+  useEffect(() => {
+    if (!meetingId) return;
+    void Promise.all([
+      CustomFetch.get(`/meet/${meetingId}`).then(({ data }) => setMeetingTitle(data.meeting.title || "Instant Meeting")),
+      CustomFetch.post(`/meet/${meetingId}/join`),
+    ]).catch((error) => {
+      console.error(error);
+      toast.error("Gagal bergabung ke meeting");
+      navigate("/dashboard");
+    });
+    return () => { void CustomFetch.post(`/meet/${meetingId}/leave`).catch(() => undefined); };
+  }, [meetingId, navigate]);
 
   const handleMeetingEnded = useCallback(() => {
     navigate("/dashboard");
@@ -46,7 +60,12 @@ const MeetingRoom = () => {
   const { messages, sendMessage, unreadCount, isChatOpen, toggleChat } =
     useChat({ _roomId: meetingId ?? "", user: userData });
 
-  const isHost = true;
+  const [isHost, setIsHost] = useState(false);
+
+  useEffect(() => {
+    if (!meetingId || !user) return;
+    void CustomFetch.get(`/meet/${meetingId}`).then(({ data }) => setIsHost(Number(data.meeting.hostId) === Number(user.id))).catch(() => undefined);
+  }, [meetingId, user]);
 
   const handleLeave = () => {
     toast("You left the meeting");
@@ -54,9 +73,11 @@ const MeetingRoom = () => {
   };
 
   const handleEndMeeting = () => {
-    endMeeting();
-    toast("Meeting ended for all participants");
-    navigate("/dashboard");
+    void CustomFetch.patch(`/meet/${meetingId}/end`).then(() => {
+      endMeeting();
+      toast("Meeting ended for all participants");
+      navigate("/dashboard");
+    }).catch(() => toast.error("Hanya host yang dapat mengakhiri meeting"));
   };
 
   return (
@@ -65,8 +86,7 @@ const MeetingRoom = () => {
       <header className="w-full bg-primary-hover backdrop-blur-md px-6 py-3 flex items-center justify-between z-30 shadow-xs">
         <div className="flex items-center gap-3">
           <h2 className="text-primary-light font-semibold text-base tracking-tight">
-            {dummyMeetingDetails.title} (
-            {meetingId || dummyMeetingDetails.meetingId})
+            {meetingTitle} ({meetingId})
           </h2>
           <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
         </div>
@@ -117,7 +137,7 @@ const MeetingRoom = () => {
         onToggleParticipants={() => setIsParticipantsOpen((prev) => !prev)}
         onToggleVideo={toogleVideo}
         participantCount={1 + remoteUsers.length}
-        roomId={meetingId || dummyMeetingDetails.meetingId}
+        roomId={meetingId || ""}
         unreadCount={unreadCount}
         videoEnabled={videoEnabled}
       />
