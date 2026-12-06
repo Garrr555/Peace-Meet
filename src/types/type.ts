@@ -57,6 +57,7 @@ export interface UserType {
   department: string;
   status: string;
   bio: string;
+  plan: string;
 
   divisiId: number | null;
   divisi: DivisiType | null;
@@ -99,7 +100,6 @@ export interface TagType {
 
   divisi: string;
 }
-
 
 export interface DummyUser {
   id: string;
@@ -188,4 +188,30 @@ export interface DummyInitialChatMessage {
   senderName: string;
   text: string;
   time: string;
+}
+
+export interface Meet {
+  success: boolean;
+  message: string;
+  meeting: {
+    id: number;
+    meetingId: string;
+    title: string;
+    hostId: number;
+    status: SessionStatus;
+    endedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    host: MeetHost;
+  };
+}
+
+export interface MeetHost {
+  id: number;
+  name: string;
+  email: string;
+  image: string | null;
+  plan: "free" | "premium";
+  createdAt: string;
+  updatedAt: string;
 }

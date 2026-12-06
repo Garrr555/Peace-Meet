@@ -4,6 +4,7 @@ import { dummyStats } from "../assets/asset";
 import { useNavigate } from "react-router";
 import { useAuthStore } from "../store/auth.store";
 import { toast } from "react-toastify";
+import useMeetings from "../hooks/useMeeting";
 
 const Dashboard = () => {
   const { user } = useAuthStore();
@@ -16,28 +17,32 @@ const Dashboard = () => {
   const stats = dummyStats;
 
   const [joinId, setJoinId] = useState("");
+  const { startMeeting } = useMeetings();
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  const handleCreateMeeting = () => {
-    setIsCreating(true);
-    const chars =
-      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    const seg = () =>
-      Array.from(
-        { length: 3 },
-        () => chars[Math.floor(Math.random() * chars.length)],
-      ).join("");
-    const newMeetingId = `${seg()}-${seg()}-${seg()}`;
+  const handleCreateMeeting = async () => {
+    try {
+      setIsCreating(true);
 
-    setTimeout(() => {
-      setIsCreating(false);
+      const response = await startMeeting();
+
+      const newMeetingId = response.meeting.meetingId;
+
+      console.log("Meeting ID:", newMeetingId);
+
       toast.success("Meeting created successfully!");
+
       navigate(`/meeting/${newMeetingId}`);
-    }, 400);
+    } catch (error) {
+      console.error("Failed to create meeting:", error);
+      toast.error("Failed to create meeting.");
+    } finally {
+      setIsCreating(false);
+    }
   };
 
   const handleJoinMeeting = (e: React.FormEvent<HTMLFormElement>) => {
@@ -142,7 +147,7 @@ const Dashboard = () => {
                 <span
                   className={`px-4 py-1 rounded-full font-semibold text-xs uppercase ${stats?.plan === "premium" ? "bg-blue-500 text-white" : "bg-white/70 text-slate-800"}`}
                 >
-                  {stats?.plan || "free"}
+                  {user?.plan}
                 </span>
               </div>
 

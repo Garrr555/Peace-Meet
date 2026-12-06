@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import LoginLeftSide from "./LoginLeftSide";
 import { Link, useNavigate } from "react-router";
-import { ArrowLeftIcon, EyeIcon, EyeOffIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 
 import { useState } from "react";
 
@@ -19,16 +19,14 @@ const RegisterForm = ({ title, subtitle }: Props) => {
   const navigate = useNavigate();
 
   const { setTokenData } = useAuthStore();
-  const platform: string = import.meta.env.VITE_TYPE_URI;
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: "",
+    plan: "free",
   });
 
   const [error, setError] = useState("");
-  const [showPass, setShowPass] = useState(false);
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -36,11 +34,10 @@ const RegisterForm = ({ title, subtitle }: Props) => {
       const response = await CustomFetch.post("/auth/register", {
         name: formData.name,
         email: formData.email,
-        password: formData.password,
-        platform,
+        plan: formData.plan,
       });
       console.log(response);
-      if (response.status == 200) {
+      if (response.status == 201) {
         setTokenData(response.data.user, response.data.token);
         navigate("/login");
         toast.success(response.data.message);
@@ -116,29 +113,6 @@ const RegisterForm = ({ title, subtitle }: Props) => {
                 placeholder="john@example.com"
                 className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
               />
-            </div>
-            <div className=" ">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  type={showPass ? "text" : "password"}
-                  value={formData.password}
-                  onChange={handleChange}
-                  name="password"
-                  required
-                  placeholder="****************"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-                >
-                  {showPass ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
-                </button>
-              </div>
             </div>
             <button
               type="submit"
