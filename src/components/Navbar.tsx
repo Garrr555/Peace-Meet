@@ -17,7 +17,7 @@ const Navbar = () => {
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
-  const items = navItems(user?.role ?? "");
+  const items = navItems(user?.plan ?? "");
 
   // Close mobile menu on route change
   useEffect(() => {
