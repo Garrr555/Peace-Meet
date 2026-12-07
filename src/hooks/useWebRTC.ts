@@ -25,7 +25,9 @@ const useWebRTC = ({
   const localStreamRef = useRef<MediaStream | null>(null);
   const socketRef = useRef<Socket | null>(null);
   const peerConnectionsRef = useRef<Map<string, RTCPeerConnection>>(new Map());
-  const pendingCandidatesRef = useRef<Map<string, RTCIceCandidateInit[]>>(new Map());
+  const pendingCandidatesRef = useRef<Map<string, RTCIceCandidateInit[]>>(
+    new Map(),
+  );
 
   // Initialize local camera stream
   useEffect(() => {
@@ -94,7 +96,11 @@ const useWebRTC = ({
       // The local socket can be included by the signaling server in room events.
       // It must never be represented as a remote participant.
       if (socketId === socket.id) return null;
-      if (remoteUserId !== undefined && Number(remoteUserId) === Number(user.id)) return null;
+      if (
+        remoteUserId !== undefined &&
+        Number(remoteUserId) === Number(user.id)
+      )
+        return null;
 
       const existing = peerConnectionsRef.current.get(socketId);
       if (existing) return existing;
@@ -115,18 +121,17 @@ const useWebRTC = ({
         const stream = event.streams[0] ?? new MediaStream([event.track]);
         setRemoteUsers((current) =>
           current.map((remote) =>
-            remote.socketId === socketId
-              ? { ...remote, stream }
-              : remote,
+            remote.socketId === socketId ? { ...remote, stream } : remote,
           ),
         );
       };
       setRemoteUsers((current) =>
-      current.some(
-        (remote) =>
-          remote.socketId === socketId ||
-          (remoteUserId !== undefined && Number(remote.userId) === Number(remoteUserId)),
-      )
+        current.some(
+          (remote) =>
+            remote.socketId === socketId ||
+            (remoteUserId !== undefined &&
+              Number(remote.userId) === Number(remoteUserId)),
+        )
           ? current
           : [
               ...current,
@@ -144,30 +149,29 @@ const useWebRTC = ({
       return peer;
     };
 
-    socket.on(
-      "room-users",
-      async (users: Array<{ socketId: string; userId: string | number; userName: string }>) => {
-        for (const remote of users) {
-          const peer = createPeer(remote.socketId, remote.userName, remote.userId);
-          if (!peer) continue;
-          const offer = await peer.createOffer();
-          await peer.setLocalDescription(offer);
-          socket.emit("offer", {
-            targetSocketId: remote.socketId,
-            offer,
-            senderUserId: user.id,
-            senderUserName: user.name,
-          });
-        }
-      },
-    );
+    // The existing participants initiate the connection when a new participant
+    // joins. This gives every peer a single, deterministic offerer and avoids
+    // offer collisions between the new participant and existing participants.
     socket.on(
       "user-joined",
-      (remote: { socketId: string; userId: string | number; userName: string }) => {
-        // The new participant creates the offer from the `room-users` event.
-        // Existing participants wait for that offer before creating a peer.
-        // This avoids offer collisions when several users join sequentially.
-        void remote;
+      async (remote: {
+        socketId: string;
+        userId: string | number;
+        userName: string;
+      }) => {
+        const peer = createPeer(
+          remote.socketId,
+          remote.userName,
+          remote.userId,
+        );
+        if (!peer) return;
+
+        const offer = await peer.createOffer();
+        await peer.setLocalDescription(offer);
+        socket.emit("offer", {
+          targetSocketId: remote.socketId,
+          offer,
+        });
       },
     );
     socket.on(
@@ -186,7 +190,8 @@ const useWebRTC = ({
         const peer = createPeer(senderSocketId, senderUserName, senderUserId);
         if (!peer) return;
         await peer.setRemoteDescription(new RTCSessionDescription(offer));
-        const pendingCandidates = pendingCandidatesRef.current.get(senderSocketId) ?? [];
+        const pendingCandidates =
+          pendingCandidatesRef.current.get(senderSocketId) ?? [];
         for (const candidate of pendingCandidates) {
           await peer.addIceCandidate(new RTCIceCandidate(candidate));
         }
@@ -224,7 +229,8 @@ const useWebRTC = ({
         if (peer.remoteDescription) {
           await peer.addIceCandidate(new RTCIceCandidate(candidate));
         } else {
-          const pending = pendingCandidatesRef.current.get(senderSocketId) ?? [];
+          const pending =
+            pendingCandidatesRef.current.get(senderSocketId) ?? [];
           pending.push(candidate);
           pendingCandidatesRef.current.set(senderSocketId, pending);
         }
